@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
 <link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500&display=swap" rel="stylesheet">
 <title>NC Odontologia e Estética Facial — Cidade Dutra, São Paulo</title>
 <meta name="description" content="Seu sorriso em harmonia com o seu rosto: odontologia e estética facial em um só planejamento na Cidade Dutra, São Paulo, com naturalidade. Agende sua avaliação pelo WhatsApp.">
 <script>document.documentElement.classList.add('js');</script>
@@ -343,68 +346,97 @@
   .quote .theme{margin:0 0 16px;font-size:var(--eyebrow);font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
   @media (max-width:900px){.pillars{grid-template-columns:1fr}}
   @media (max-width:720px){.pillar .body{padding:24px 22px 28px}.pillar li{flex-direction:column;gap:2px}.pillar li span{text-align:left}}
+
+  /* ===== hero SŌMA adaptado (só header+hero; restante Aura intacto) ===== */
+  .soma-hero{position:relative;overflow:hidden;background:#E6E4E1;color:#1D1D1F;font-family:Inter,system-ui,sans-serif;min-height:100svh;display:flex;flex-direction:column;justify-content:space-between}
+  .soma-photo{position:absolute;top:0;right:0;bottom:0;width:66.666%;pointer-events:none;user-select:none}
+  .soma-photo img{width:100%;height:100%;object-fit:cover;object-position:68% 12%}
+  .soma-blend{position:absolute;inset:0 auto 0 0;width:42%;background:linear-gradient(90deg,#E6E4E1 0%,rgba(230,228,225,.82) 45%,rgba(230,228,225,0) 100%)}
+  .soma-scrim-top{position:absolute;inset:0 0 auto 0;height:144px;background:linear-gradient(180deg,rgba(230,228,225,.95),rgba(230,228,225,.62) 55%,rgba(230,228,225,0))}
+  .soma-vignette{position:absolute;inset:0 0 0 auto;width:96px;background:linear-gradient(270deg,rgba(29,29,31,.30),rgba(29,29,31,0))}
+  .soma-hero .site-nav{position:relative;top:auto;z-index:20;width:100%;margin:0;padding:32px 48px 16px;border:0;border-radius:0;background:transparent;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;gap:32px}
+  .soma-hero .site-nav.scrolled{top:auto;width:100%;padding:32px 48px 16px;border:0;border-radius:0;background:transparent;box-shadow:none}
+  .soma-brand{display:inline-flex;align-items:baseline;gap:16px;text-decoration:none;color:#1D1D1F;flex:none}
+  .soma-brand .mark{font-size:26px;line-height:32px;font-weight:300;letter-spacing:.18em;text-transform:uppercase;white-space:nowrap}
+  .soma-brand .tag{font-size:12px;line-height:14px;font-weight:400;letter-spacing:.18em;text-transform:uppercase;white-space:nowrap}
+  .soma-hero .nav-links{margin:0 0 0 auto;gap:32px}
+  .soma-hero .nav-links a{font-size:12px;line-height:16px;font-weight:400;letter-spacing:.125em;text-transform:uppercase;color:#1D1D1F;transition:opacity .2s}
+  .soma-hero .nav-links a:hover{opacity:.6;color:#1D1D1F}
+  .soma-hero .nav-burger{display:none;width:44px;height:44px;margin-left:auto;border:0;border-radius:0;background:transparent;color:#1D1D1F}
+  .soma-hero .nav-menu{top:calc(100% + 4px);left:20px;right:20px;border:1px solid rgba(29,29,31,.18);border-radius:0;background:rgba(230,228,225,.97);box-shadow:0 24px 44px -24px rgba(29,29,31,.4)}
+  .soma-hero .nav-menu a{font-size:13px;letter-spacing:.14em;text-transform:uppercase;padding:14px 16px;border-radius:0}
+  .soma-copy{position:relative;z-index:10;width:100%;padding:48px;flex:1;display:flex;align-items:center}
+  .soma-copy-inner{max-width:576px;display:flex;flex-direction:column;align-items:flex-start;gap:24px}
+  .soma-copy h1{margin:0;font-size:64px;line-height:70px;font-weight:200;letter-spacing:-.5px;text-transform:uppercase;max-width:none}
+  .soma-sub{margin:0;font-size:15px;line-height:22px;font-weight:400;max-width:448px}
+  .soma-cta{display:inline-flex;align-items:center;justify-content:space-between;gap:32px;min-width:256px;padding-bottom:8px;border-bottom:1px solid #1D1D1F;color:#1D1D1F;text-decoration:none;font-size:12px;line-height:16px;font-weight:400;letter-spacing:.125em;text-transform:uppercase;transition:opacity .2s}
+  .soma-cta:hover{opacity:.7}
+  .soma-cta .arrow{font-size:15px;letter-spacing:0}
+  .soma-foot{position:relative;z-index:10;width:100%;padding:16px 48px 32px;display:flex;align-items:flex-end;justify-content:space-between;gap:16px}
+  .soma-loc{display:inline-flex;align-items:center;gap:8px;font-size:12px;line-height:14px;font-weight:400;letter-spacing:.18em;text-transform:uppercase;white-space:nowrap;padding-bottom:8px}
+  .soma-seal{flex:none;line-height:0;color:#fff}
+  .soma-scroll{position:absolute;right:24px;top:50%;transform:translateY(-50%);z-index:10;display:flex;flex-direction:column;align-items:center;gap:16px;color:#fff;pointer-events:none}
+  .soma-scroll .line{width:1px;height:56px;background:rgba(255,255,255,.75)}
+  .soma-scroll .txt{writing-mode:vertical-rl;transform:rotate(180deg);font-size:12px;line-height:14px;font-weight:400;letter-spacing:.18em;text-transform:uppercase}
+  .soma-scroll .down{font-size:15px}
+  @media (max-width:1200px){.soma-hero .nav-links{display:none}.soma-hero .nav-burger{display:inline-flex}}
+  @media (max-width:900px){
+    .soma-photo{width:100%}
+    .soma-photo img{object-position:68% 8%}
+    .soma-blend{width:100%;background:linear-gradient(180deg,rgba(230,228,225,.92) 0%,rgba(230,228,225,.78) 42%,rgba(230,228,225,.52) 100%)}
+    .soma-scrim-top,.soma-vignette{display:none}
+    .soma-hero .site-nav,.soma-hero .site-nav.scrolled{position:relative;height:auto;padding:24px 20px 12px}
+    .soma-brand .tag{display:none}
+    .soma-copy{padding:32px 20px}
+    .soma-copy h1{font-size:32px;line-height:38px;letter-spacing:-.25px}
+    .soma-cta{min-width:min(256px,100%)}
+    .soma-foot{padding:12px 76px 24px 20px}
+    .soma-loc{font-size:11px;letter-spacing:.12em}
+    .soma-seal svg{width:60px;height:60px}
+    .soma-scroll{display:none}
+  }
 </style>
 </head>
 <body>
 
-<header class="site-nav" id="site-nav">
-  <a class="nav-logo" href="#inicio" aria-label="NC Odontologia e Estética Facial — início"><span class="name">NC Odontologia</span><span class="sub">e Estética Facial · Cidade Dutra</span></a>
-  <ul class="nav-links">
-    <li><a href="#pilares">Odontologia e Estética</a></li>
-    <li><a href="#tratamentos">Tratamentos</a></li>
-    <li><a href="#como-funciona">Como funciona</a></li>
-    <li><a href="#sobre">Sobre</a></li>
-    <li><a href="#equipe">Equipe</a></li>
-    <li><a href="#depoimentos">Depoimentos</a></li>
-    <li><a href="#faq">FAQ</a></li>
-    <li><a href="#localizacao">Localização</a></li>
-  </ul>
-  <a class="nav-cta" href="https://wa.me/5511917470620?text=Ol%C3%A1!%20Quero%20agendar%20uma%20avalia%C3%A7%C3%A3o%20na%20NC%20Odontologia." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>Agendar avaliação</a>
-  <button class="nav-burger" id="nav-burger" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="nav-menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
-  <nav class="nav-menu" id="nav-menu" hidden aria-label="Menu">
-    <a href="#pilares">Odontologia e Estética</a>
-    <a href="#resultados">Antes e depois</a>
-    <a href="#tratamentos">Tratamentos</a>
-    <a href="#como-funciona">Como funciona</a>
-    <a href="#sobre">Sobre</a>
-    <a href="#equipe">Equipe</a>
-    <a href="#depoimentos">Depoimentos</a>
-    <a href="#condicoes">Condições</a>
-    <a href="#faq">FAQ</a>
-    <a href="#localizacao">Localização</a>
-  </nav>
-</header>
-
-<header class="hero" id="inicio">
-  <div class="frame">
-    <div class="hero-grid">
-      <div class="hero-copy">
-        <p class="hero-eyebrow reveal" style="--d:0ms">NC Odontologia e Estética Facial · Cidade Dutra</p>
-        <h1 class="reveal" style="--d:100ms">Seu sorriso em harmonia com o seu rosto</h1>
-        <p class="hero-desc reveal" style="--d:200ms">Odontologia e estética facial em um só planejamento na Cidade Dutra — com naturalidade, sem exageros.</p>
-        <div class="cta-wrap reveal" style="--d:300ms">
-          <a class="cta" href="https://wa.me/5511917470620?text=Ol%C3%A1!%20Quero%20agendar%20uma%20avalia%C3%A7%C3%A3o%20na%20NC%20Odontologia." target="_blank" rel="noopener">Agendar avaliação</a>
-          <p class="microcopy">Avaliação inicial gratuita, sujeita à disponibilidade</p>
-        </div>
-        <div class="proof reveal" style="--d:400ms">
-          <div class="proof-item">
-            <span class="score"><span class="star" aria-hidden="true">★</span><span class="count" data-count="5" data-decimals="1" data-duration="1500" data-delay="400" data-pop>5,0</span></span>
-            <p>Avaliações (modelo)</p>
-          </div>
-          <div class="proof-item">
-            <span class="score"><span class="count" data-count="18" data-suffix="+" data-duration="1500" data-delay="520" data-pop>18+</span></span>
-            <p>Anos de experiência</p>
-          </div>
-          <div class="proof-item">
-            <span class="score"><span class="count" data-count="20" data-prefix="+" data-suffix=" mil" data-duration="1500" data-delay="640" data-pop>+20 mil</span></span>
-            <p>Pacientes atendidos</p>
-          </div>
-        </div>
-      </div>
-      <div class="hero-photo reveal" style="--d:150ms">
-        <img class="main" src="assets/dentista.jpg" alt="Dentista de jaleco branco sorrindo em consultório odontológico claro">
-      </div>
+<div class="soma-hero" id="inicio">
+  <div class="soma-photo" aria-hidden="true">
+    <img src="assets/dentista.jpg" alt="">
+    <div class="soma-blend"></div>
+    <div class="soma-scrim-top"></div>
+    <div class="soma-vignette"></div>
+  </div>
+  <header class="site-nav" id="site-nav">
+    <a class="soma-brand" href="#inicio" aria-label="NC Odontologia e Estética Facial — início"><span class="mark">NC</span><span class="tag">Odontologia &amp; Estética</span></a>
+    <ul class="nav-links">
+      <li><a href="#tratamentos">Tratamentos</a></li>
+      <li><a href="#resultados">Resultados</a></li>
+      <li><a href="#equipe">Equipe</a></li>
+      <li><a href="#depoimentos">Depoimentos</a></li>
+      <li><a href="#localizacao">Contato</a></li>
+    </ul>
+    <button class="nav-burger" id="nav-burger" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="nav-menu"><svg width="24" height="12" viewBox="0 0 24 12" fill="none" aria-hidden="true"><line x1="0" y1="3" x2="24" y2="3" stroke="currentColor" stroke-width="1"/><line x1="0" y1="9" x2="24" y2="9" stroke="currentColor" stroke-width="1"/></svg></button>
+    <nav class="nav-menu" id="nav-menu" hidden aria-label="Menu">
+      <a href="#tratamentos">Tratamentos</a>
+      <a href="#resultados">Resultados</a>
+      <a href="#equipe">Equipe</a>
+      <a href="#depoimentos">Depoimentos</a>
+      <a href="#localizacao">Contato</a>
+    </nav>
+  </header>
+  <section class="soma-copy" aria-labelledby="soma-title">
+    <div class="soma-copy-inner">
+      <h1 id="soma-title" class="reveal" style="--d:100ms">Seu sorriso<br>em harmonia<br>com o seu rosto</h1>
+      <p class="soma-sub reveal" style="--d:200ms">Odontologia e estética facial em um só planejamento na Cidade Dutra — com naturalidade, sem exageros.</p>
+      <div class="reveal" style="--d:300ms;padding-top:16px"><a class="soma-cta" href="#tratamentos"><span>Conheça os tratamentos</span><span class="arrow" aria-hidden="true">↗</span></a></div>
     </div>
+  </section>
+  <div class="soma-foot">
+    <span class="soma-loc"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M6 1L11 6L6 11L1 6L6 1Z" stroke="currentColor"/></svg>São Paulo / Cidade Dutra</span>
+    <span class="soma-seal" aria-hidden="true"><svg width="84" height="84" viewBox="0 0 100 100"><defs><path id="somaSealCircle" d="M 50,50 m -34,0 a 34,34 0 1,1 68,0 a 34,34 0 1,1 -68,0"/></defs><text fill="currentColor" font-family="Inter,sans-serif" font-size="8.5" font-weight="400" letter-spacing="2.2"><textPath href="#somaSealCircle">PRECISÃO • CUIDADO • NATURALIDADE •</textPath></text><text x="50" y="57" text-anchor="middle" fill="currentColor" font-family="Inter,sans-serif" font-size="20" font-weight="200">NC</text></svg></span>
+  </div>
+  <div class="soma-scroll" aria-hidden="true"><span class="line"></span><span class="txt">Role para explorar</span><span class="line"></span><span class="down">↓</span></div>
+</div>
     <div class="marquee" aria-hidden="true">
       <div class="marquee-track" id="marquee-track">
         <img src="assets/marquee-1.jpg" alt=""><img src="assets/tratamento-harmonizacao-sutil.jpg" alt="">
@@ -413,8 +445,7 @@
         <img src="assets/marquee-5.jpg" alt="">
       </div>
     </div>
-  </div>
-</header>
+
 
 <main>
 
