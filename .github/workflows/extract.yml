@@ -1,0 +1,47 @@
+name: extract-prototipo
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extrair zip
+        run: |
+          set -e
+          if [ ! -f nc-odontologia-prototipo.zip ]; then echo "zip ausente"; exit 0; fi
+          mkdir -p /tmp/extract
+          unzip -q -o nc-odontologia-prototipo.zip -d /tmp/extract
+          rm -rf /tmp/extract/__MACOSX
+          if [ ! -f /tmp/extract/index.html ]; then
+            count=$(find /tmp/extract -mindepth 1 -maxdepth 1 -type d | wc -l)
+            files=$(find /tmp/extract -mindepth 1 -maxdepth 1 -type f | wc -l)
+            if [ "$count" = "1" ] && [ "$files" = "0" ]; then
+              inner=$(find /tmp/extract -mindepth 1 -maxdepth 1 -type d)
+              if [ -f "$inner/index.html" ]; then
+                mkdir -p /tmp/extract2
+                cp -a "$inner"/. /tmp/extract2/
+                rm -rf /tmp/extract
+                mv /tmp/extract2 /tmp/extract
+              fi
+            fi
+          fi
+          find /tmp/extract -maxdepth 2 | sort
+          test -f /tmp/extract/index.html
+          cp -a /tmp/extract/. .
+          rm -f nc-odontologia-prototipo.zip
+          find . -path ./.git -prune -o -name .DS_Store -print -delete || true
+          ls -la
+      - name: Commit dos arquivos extraidos
+        run: |
+          if [ ! -f index.html ]; then echo "sem index.html, nada a commitar"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git status --short
+          git commit -m "Adicionar prototipo NC Odontologia e Estetica"
+          git push
