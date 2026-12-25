@@ -43,7 +43,7 @@ jobs:
           rm -rf _site/.git _site/.github
           python3 - <<'PY'
           import pathlib, re
-          for src, dst in [('_pr1/index.html', '_site/pr1/index.html'), ('_pr2/index.html', '_site/pr2/index.html'), ('_ruck/index.html', '_site/ruck/index.html')]:
+          for src, dst in [('_pr1/index.html', '_site/pr1/index.html'), ('_pr2/index.html', '_site/pr2/index.html'), ('_ruck/ruck/index.html', '_site/ruck/index.html')]:
               html = pathlib.Path(src).read_text(encoding='utf-8')
               html = re.sub(r'(["\'(=])\.?/?assets/', r'\1../assets/', html)
               pathlib.Path(dst).write_text(html, encoding='utf-8')
