@@ -1,0 +1,304 @@
+<!DOCTYPE html><html lang="pt-BR"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SŌMA — Estética &amp; Rituais</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'stone-ground': '#E6E4E1',
+        'charcoal-ink': '#1D1D1F',
+        'light-primary': '#1D1D1F',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#303032',
+        'light-on-primary-container': '#F3F0ED',
+        'light-secondary': '#5F5E5F',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#E2DFDF',
+        'light-on-secondary-container': '#1D1D1F',
+        'light-tertiary': '#4C4544',
+        'light-on-tertiary': '#FFFFFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-background': '#E6E4E1',
+        'light-on-background': '#1D1D1F',
+        'light-surface': '#E6E4E1',
+        'light-on-surface': '#1D1D1F',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F3F0ED',
+        'light-surface-container': '#EAE8E5',
+        'light-surface-container-high': '#E4E2DF',
+        'light-surface-container-highest': '#DCDAD7',
+        'light-on-surface-variant': '#46464A',
+        'light-outline': '#77767B',
+        'light-outline-variant': '#C7C6CA',
+        'dark-primary': '#C8C6C8',
+        'dark-on-primary': '#303032',
+        'dark-primary-container': '#1D1D1F',
+        'dark-on-primary-container': '#F3F0ED',
+        'dark-secondary': '#C9C6C6',
+        'dark-on-secondary': '#313031',
+        'dark-secondary-container': '#474647',
+        'dark-on-secondary-container': '#E4E2DF',
+        'dark-tertiary': '#CEC4C2',
+        'dark-on-tertiary': '#352F2E',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-background': '#131412',
+        'dark-on-background': '#E4E2DF',
+        'dark-surface': '#131412',
+        'dark-on-surface': '#E4E2DF',
+        'dark-surface-container-lowest': '#0E0E0D',
+        'dark-surface-container-low': '#1B1C1A',
+        'dark-surface-container': '#1F201E',
+        'dark-surface-container-high': '#2A2A28',
+        'dark-surface-container-highest': '#353533',
+        'dark-on-surface-variant': '#C7C6CA',
+        'dark-outline': '#919095',
+        'dark-outline-variant': '#46464A',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '0px',
+        'DEFAULT': '0px',
+        'md': '0px',
+        'lg': '0px',
+        'xl': '0px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '48px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['64px', { lineHeight: '70px', letterSpacing: '-0.5px', fontWeight: '200' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '200' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '0px', fontWeight: '200' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '200' }],
+        'title-lg': ['26px', { lineHeight: '32px', letterSpacing: '1px', fontWeight: '300' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '1.5px', fontWeight: '400' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '1.8px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '200ms',
+        'surface-enter': '350ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .vertical-rl {
+      writing-mode: vertical-rl;
+    }
+  </style>
+</head>
+<body class="bg-stone-ground text-charcoal-ink antialiased selection:bg-charcoal-ink selection:text-light-on-primary">
+
+  <!-- Full-bleed Editorial Hero Section -->
+  <main class="relative min-h-[1024px] w-full overflow-hidden bg-stone-ground flex flex-col justify-between rounded-none" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Right-side Editorial Portrait Visual -->
+    <div class="absolute inset-0 lg:left-auto lg:right-0 lg:w-2/3 pointer-events-none select-none z-0">
+      <img src="images/image_1.png" alt="Retrato editorial de clínica estética SŌMA com mulher de olhos abertos e pele luminosa" class="w-full h-full object-cover object-center lg:object-right rounded-none">
+      <!-- Seamless horizontal blend from stone background into portrait -->
+      <div class="hidden lg:block absolute inset-y-0 left-0 w-2/5 bg-gradient-to-r from-stone-ground via-stone-ground/80 to-transparent"></div>
+      <!-- Top stone scrim for crisp navigation contrast over portrait -->
+      <div class="hidden lg:block absolute inset-x-0 top-0 h-36 bg-gradient-to-b from-stone-ground/95 via-stone-ground/65 to-transparent"></div>
+      <!-- Mobile subtle stone scrim for text legibility -->
+      <div class="lg:hidden absolute inset-0 bg-gradient-to-b from-stone-ground/95 via-stone-ground/80 to-stone-ground/55"></div>
+      <!-- Subtle right-edge dark vignette for vertical scroll indicator legibility -->
+      <div class="hidden lg:block absolute inset-y-0 right-0 w-24 bg-gradient-to-l from-charcoal-ink/30 to-transparent"></div>
+    </div>
+
+    <!-- Top Navigation Bar integrated over hero -->
+    <header class="relative z-20 w-full px-gutter-lg lg:px-page-margin pt-gutter-xl pb-gutter-md flex items-center justify-between">
+      <!-- Left: Brand Logo + Tagline -->
+      <a href="#top" class="inline-flex items-center gap-gutter-md text-charcoal-ink focus-visible:outline focus-visible:outline-1 focus-visible:outline-charcoal-ink">
+        <span data-component-id="typography-brand" data-component-type="typography" data-component-variant="title" data-design-text-token="title-lg" class="font-title text-title-lg uppercase tracking-widest text-charcoal-ink">SŌMA</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-charcoal-ink hidden sm:inline">ESTÉTICA &amp; RITUAIS</span>
+      </a>
+
+      <!-- Center/Right: Uppercase Navigation Links -->
+      <nav aria-label="Navegação principal" class="hidden lg:flex items-center gap-gutter-xl">
+        <a href="#tratamentos" class="font-label text-label-md uppercase text-charcoal-ink transition-opacity duration-state-change ease-state-change hover:opacity-60">
+          <span data-design-text-token="label-md">TRATAMENTOS</span>
+        </a>
+        <a href="#rituais" class="font-label text-label-md uppercase text-charcoal-ink transition-opacity duration-state-change ease-state-change hover:opacity-60">
+          <span data-design-text-token="label-md">RITUAIS</span>
+        </a>
+        <a href="#clinica" class="font-label text-label-md uppercase text-charcoal-ink transition-opacity duration-state-change ease-state-change hover:opacity-60">
+          <span data-design-text-token="label-md">A CLÍNICA</span>
+        </a>
+        <a href="#resultados" class="font-label text-label-md uppercase text-charcoal-ink transition-opacity duration-state-change ease-state-change hover:opacity-60">
+          <span data-design-text-token="label-md">RESULTADOS</span>
+        </a>
+        <a href="#contato" class="font-label text-label-md uppercase text-charcoal-ink transition-opacity duration-state-change ease-state-change hover:opacity-60">
+          <span data-design-text-token="label-md">CONTATO</span>
+        </a>
+      </nav>
+
+      <!-- Far Right: Language Switch + Minimal 2-Line Hamburger Icon -->
+      <div class="flex items-center gap-gutter-lg">
+        <button type="button" class="font-label text-label-md uppercase text-charcoal-ink transition-opacity duration-state-change ease-state-change hover:opacity-60 focus-visible:outline focus-visible:outline-1 focus-visible:outline-charcoal-ink" aria-label="Alterar idioma">
+          <span data-design-text-token="label-md">PT / EN</span>
+        </button>
+
+        <button id="menu-toggle" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Abrir menu" aria-expanded="false" class="inline-flex items-center justify-center p-gutter-xs text-charcoal-ink rounded-none transition-opacity duration-state-change ease-state-change hover:opacity-60 focus-visible:outline focus-visible:outline-1 focus-visible:outline-charcoal-ink">
+          <svg width="24" height="12" viewBox="0 0 24 12" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <line x1="0" y1="3" x2="24" y2="3" stroke="currentColor" stroke-width="1"></line>
+            <line x1="0" y1="9" x2="24" y2="9" stroke="currentColor" stroke-width="1"></line>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Hero Content (Left Side) -->
+    <section class="relative z-10 w-full px-gutter-lg lg:px-page-margin py-section flex-1 flex items-center">
+      <div class="max-w-xl flex flex-col items-start gap-gutter-lg">
+        <!-- 3-Line Ultra-Thin Uppercase Display Headline -->
+        <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg" class="font-display text-display-lg-mobile lg:text-display-lg uppercase text-charcoal-ink text-balance">
+          A SUA PELE<br>
+          É A NOSSA<br>
+          ASSINATURA.
+        </h1>
+
+        <!-- Concise 2-Line Editorial Subtitle -->
+        <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-md" class="font-body text-body-md text-charcoal-ink max-w-md text-pretty">
+          Ciência, cuidado e protocolos personalizados para uma pele saudável, luminosa e natural.
+        </p>
+
+        <!-- Minimalist Underline CTA Button with Diagonal Arrow -->
+        <div class="pt-gutter-md">
+          <!-- COMPONENT: button-underline -->
+          <a href="#tratamentos" data-component-id="button-underline" data-component-type="button" data-component-variant="tertiary" class="group inline-flex items-center justify-between gap-gutter-xl min-w-64 border-b border-charcoal-ink pb-gutter-sm text-charcoal-ink rounded-none font-label text-label-md uppercase transition-opacity duration-state-change ease-state-change hover:opacity-70 focus-visible:outline focus-visible:outline-1 focus-visible:outline-charcoal-ink">
+            <span data-design-text-token="label-md">CONHEÇA OS TRATAMENTOS</span>
+            <span class="material-symbols-outlined text-body-md transition-transform duration-state-change ease-state-change group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true">north_east</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bottom Bar: Micro-Location Label (Left) & Circular Seal (Right) -->
+    <footer class="relative z-10 w-full px-gutter-lg lg:px-page-margin pb-gutter-xl pt-gutter-md flex items-end justify-between">
+      <!-- Bottom-left: Micro-location label -->
+      <div class="inline-flex items-center gap-gutter-sm text-charcoal-ink">
+        <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M6 1L11 6L6 11L1 6L6 1Z" stroke="currentColor" stroke-width="1"></path>
+        </svg>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-charcoal-ink">
+          SÃO PAULO / JARDINS
+        </span>
+      </div>
+
+      <!-- Bottom-right: Circular Minimalist Seal Emblem over Image -->
+      <div class="pointer-events-none select-none" aria-hidden="true">
+        <svg width="84" height="84" viewBox="0 0 100 100" class="text-light-surface-container-lowest">
+          <defs>
+            <path id="sealCircle" d="M 50, 50 m -34, 0 a 34,34 0 1,1 68,0 a 34,34 0 1,1 -68,0"></path>
+          </defs>
+          <text fill="currentColor" font-family="Inter, sans-serif" font-size="8.5" font-weight="400" letter-spacing="2.6">
+            <textPath href="#sealCircle" startOffset="0%">
+              CIÊNCIA • RITUAL • RESULTADO •
+            </textPath>
+          </text>
+          <text x="50" y="57" text-anchor="middle" fill="currentColor" font-family="Inter, sans-serif" font-size="22" font-weight="200">
+            S̄
+          </text>
+        </svg>
+      </div>
+    </footer>
+
+    <!-- Far-right Margin: Vertical Rotated Scroll Indicator -->
+    <div class="hidden lg:flex flex-col items-center gap-gutter-md absolute right-gutter-lg top-1/2 -translate-y-1/2 z-10 text-light-surface-container-lowest pointer-events-none select-none" aria-hidden="true">
+      <div class="w-px h-14 bg-light-surface-container-lowest/75"></div>
+      <span data-design-text-token="label-sm" class="vertical-rl rotate-180 font-label text-label-sm uppercase text-light-surface-container-lowest">
+        ROLE PARA EXPLORAR
+      </span>
+      <div class="w-px h-14 bg-light-surface-container-lowest/75"></div>
+      <span class="material-symbols-outlined text-body-md text-light-surface-container-lowest">south</span>
+    </div>
+
+  </main>
+
+  <!-- Minimal Mobile Navigation Drawer (hidden by default) -->
+  <div id="mobile-drawer" hidden class="fixed inset-0 z-30 bg-stone-ground text-charcoal-ink px-gutter-lg py-gutter-xl flex flex-col justify-between">
+    <div class="flex items-center justify-between">
+      <span data-design-text-token="title-lg" class="font-title text-title-lg uppercase tracking-widest">SŌMA</span>
+      <button id="menu-close" type="button" aria-label="Fechar menu" class="p-gutter-xs text-charcoal-ink">
+        <span class="material-symbols-outlined" aria-hidden="true">close</span>
+      </button>
+    </div>
+    <nav aria-label="Menu mobile" class="flex flex-col gap-gutter-lg">
+      <a href="#tratamentos" class="font-headline text-headline-lg-mobile uppercase text-charcoal-ink">TRATAMENTOS</a>
+      <a href="#rituais" class="font-headline text-headline-lg-mobile uppercase text-charcoal-ink">RITUAIS</a>
+      <a href="#clinica" class="font-headline text-headline-lg-mobile uppercase text-charcoal-ink">A CLÍNICA</a>
+      <a href="#resultados" class="font-headline text-headline-lg-mobile uppercase text-charcoal-ink">RESULTADOS</a>
+      <a href="#contato" class="font-headline text-headline-lg-mobile uppercase text-charcoal-ink">CONTATO</a>
+    </nav>
+    <div class="font-label text-label-sm uppercase text-charcoal-ink">
+      SÃO PAULO / JARDINS
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var toggle = document.getElementById('menu-toggle');
+      var closeBtn = document.getElementById('menu-close');
+      var drawer = document.getElementById('mobile-drawer');
+      if (toggle && closeBtn && drawer) {
+        toggle.addEventListener('click', function () {
+          drawer.hidden = false;
+          toggle.setAttribute('aria-expanded', 'true');
+        });
+        closeBtn.addEventListener('click', function () {
+          drawer.hidden = true;
+          toggle.setAttribute('aria-expanded', 'false');
+        });
+      }
+    })();
+  </script>
+
+
+
+</body></html>

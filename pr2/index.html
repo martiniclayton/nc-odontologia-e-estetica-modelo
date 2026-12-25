@@ -1,0 +1,438 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clínica Aura — Modelo ilustrativo</title>
+<meta name="description" content="Modelo ilustrativo de clínica de estética facial e harmonização. Conteúdo genérico, a confirmar com a clínica.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#fafafa; --bg-soft:#f5f5f5; --card:#ffffff;
+  --ink:#171717; --muted:#525252; --line:#e5e5e5;
+  --ease:cubic-bezier(.22,1,.36,1);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Manrope",system-ui,sans-serif;font-weight:300;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img,svg{max-width:100%}
+a{color:inherit}
+.wrap{width:min(1200px,100% - 40px);margin-inline:auto}
+section{padding:88px 0}
+.eyebrow{font-size:.6875rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin:0 0 18px}
+.display{font-size:clamp(2rem,1.3rem + 2.7vw,3.5rem);line-height:1.1;font-weight:300;letter-spacing:-.02em;margin:0}
+.headline{font-size:clamp(1.625rem,1.25rem + 1.45vw,2.5rem);line-height:1.18;font-weight:300;letter-spacing:-.015em;margin:0}
+.statement{font-size:clamp(1.375rem,1.05rem + 1.3vw,2.125rem);line-height:1.32;font-weight:300;letter-spacing:-.01em;margin:0}
+.title{font-size:clamp(1.0625rem,1rem + .25vw,1.1875rem);line-height:1.4;font-weight:500;margin:0}
+.body{font-size:clamp(.9375rem,.9rem + .2vw,1.0625rem);line-height:1.65;font-weight:300;color:var(--muted);margin:0}
+.small{font-size:.875rem;line-height:1.6;font-weight:400;color:var(--muted);margin:0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:48px;padding:0 28px;border-radius:999px;background:#171717;color:#fff;font-size:14px;font-weight:500;text-decoration:none;border:1px solid #171717;cursor:pointer;transition:background .25s var(--ease),transform .25s var(--ease)}
+.btn:hover{background:#262626}
+.btn:active{transform:scale(.98)}
+.btn.light{background:#fff;color:#171717;border-color:#fff}
+.tag{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 14px;font-size:.8125rem;font-weight:500;color:var(--muted)}
+.note{font-size:.8125rem;line-height:1.6;color:var(--muted)}
+
+/* Header */
+header{position:fixed;inset:0 0 auto 0;z-index:50;background:rgba(250,250,250,.88);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.header-in{display:flex;align-items:center;justify-content:space-between;gap:24px;height:72px}
+.logo{font-size:1.125rem;font-weight:500;letter-spacing:-.01em;text-decoration:none;white-space:nowrap}
+.logo span{color:var(--muted);font-weight:300}
+nav{display:flex;gap:32px}
+nav a{font-size:.875rem;font-weight:400;color:var(--muted);text-decoration:none}
+nav a:hover{color:var(--ink)}
+.header-cta{display:none}
+@media(min-width:900px){.header-cta{display:inline-flex}}
+@media(max-width:899px){nav{display:none}}
+
+/* Hero */
+.hero{padding:152px 0 88px}
+.hero-grid{display:grid;gap:48px;align-items:center}
+@media(min-width:960px){.hero-grid{grid-template-columns:1.05fr .95fr;gap:72px}}
+.hero-copy{display:flex;flex-direction:column;align-items:flex-start;gap:26px;min-width:0}
+.hero-meta{display:flex;flex-wrap:wrap;gap:10px}
+.hero-visual{position:relative;border-radius:24px;overflow:hidden;aspect-ratio:4/5;background:linear-gradient(160deg,#e7e7e7 0%,#d4d4d4 45%,#a3a3a3 100%);min-width:0}
+.hero-visual::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 70% 55% at 68% 30%,rgba(255,255,255,.55),transparent 65%),linear-gradient(to top,rgba(23,23,23,.38),transparent 45%)}
+.hero-visual .caption{position:absolute;left:20px;bottom:20px;z-index:2;color:#fff;font-size:.8125rem;font-weight:500;letter-spacing:.04em}
+
+/* Antes e depois */
+.ba{background:var(--card);border-block:1px solid var(--line)}
+.ba-grid{display:grid;gap:48px;align-items:center}
+@media(min-width:960px){.ba-grid{grid-template-columns:.9fr 1.1fr;gap:72px}}
+.ba-copy{display:flex;flex-direction:column;align-items:flex-start;gap:22px;min-width:0}
+.compare{position:relative;border-radius:24px;overflow:hidden;aspect-ratio:4/3;background:#d4d4d4;touch-action:none;min-width:0}
+.compare .layer{position:absolute;inset:0}
+.compare .before{background:linear-gradient(150deg,#e5e5e5,#bdbdbd 60%,#8f8f8f)}
+.compare .after{background:linear-gradient(150deg,#f5f5f5,#d9d9d9 55%,#b5b5b5);clip-path:inset(0 0 0 var(--pos,50%))}
+.compare .layer::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 60% 50% at 50% 35%,rgba(255,255,255,.5),transparent 70%)}
+.compare .lbl{position:absolute;top:16px;z-index:3;background:rgba(23,23,23,.72);color:#fff;border-radius:999px;padding:6px 14px;font-size:.75rem;font-weight:500;letter-spacing:.06em;text-transform:uppercase}
+.compare .lbl.l{left:16px}.compare .lbl.r{right:16px}
+.compare .handle{position:absolute;top:0;bottom:0;left:var(--pos,50%);width:2px;background:#fff;z-index:4;transform:translateX(-1px);box-shadow:0 0 0 1px rgba(23,23,23,.15)}
+.compare .knob{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:44px;height:44px;border-radius:50%;background:#171717;color:#fff;display:grid;place-items:center;font-size:15px;letter-spacing:2px}
+.compare input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;z-index:5;margin:0}
+
+/* Resultados */
+.grid4{display:grid;gap:16px;margin-top:48px}
+@media(min-width:700px){.grid4{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1024px){.grid4{grid-template-columns:repeat(4,1fr)}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:30px 26px;display:flex;flex-direction:column;gap:14px;min-width:0}
+.card .num{font-size:.75rem;font-weight:600;letter-spacing:.2em;color:var(--muted)}
+.sec-head{max-width:640px;display:flex;flex-direction:column;gap:18px}
+
+/* Manifesto */
+.manifesto{background:#171717;color:#fafafa;text-align:center}
+.manifesto .eyebrow{color:#a3a3a3}
+.manifesto .statement{max-width:900px;margin-inline:auto}
+.manifesto .body{color:#d4d4d4;max-width:620px;margin:26px auto 0}
+
+/* Quem faz */
+.team{display:grid;gap:16px;margin-top:48px}
+@media(min-width:700px){.team{grid-template-columns:repeat(3,1fr)}}
+.person{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;min-width:0}
+.person .photo{aspect-ratio:4/3;background:linear-gradient(155deg,#ececec,#c9c9c9 60%,#9c9c9c);position:relative}
+.person .photo::after{content:"Foto ilustrativa";position:absolute;left:16px;bottom:14px;font-size:.75rem;font-weight:500;color:#fff;letter-spacing:.04em}
+.person .info{padding:24px;display:flex;flex-direction:column;gap:8px}
+
+/* Comparação */
+.compare-tech{background:var(--bg-soft);border-block:1px solid var(--line)}
+.table{margin-top:48px;background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.trow{display:grid;gap:6px;padding:24px 26px;border-top:1px solid var(--line)}
+.trow:first-child{border-top:0}
+.trow.head{display:none;background:#171717;color:#fff}
+.trow.head .cell{color:#fff;font-weight:500}
+.cell{font-size:clamp(.9375rem,.9rem + .2vw,1.0625rem);line-height:1.65;font-weight:300;color:var(--muted);min-width:0}
+.cell b{display:block;color:var(--ink);font-weight:500}
+.cell .k{display:block;font-size:.6875rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+@media(min-width:860px){
+  .trow{grid-template-columns:1.1fr 1.3fr 1.3fr;gap:32px;align-items:start}
+  .trow.head{display:grid}
+  .cell .k{display:none}
+}
+
+/* Depoimentos */
+.quotes{display:grid;gap:16px;margin-top:48px}
+@media(min-width:860px){.quotes{grid-template-columns:repeat(3,1fr)}}
+.quote{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:30px 26px;display:flex;flex-direction:column;gap:20px;min-width:0}
+.quote blockquote{margin:0;font-size:clamp(.9375rem,.9rem + .2vw,1.0625rem);line-height:1.65;font-weight:300}
+.quote figcaption{margin-top:auto;display:flex;flex-direction:column;gap:2px}
+
+/* FAQ */
+.faq-list{margin-top:40px;border-top:1px solid var(--line)}
+details{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:24px 4px;font-size:clamp(1.0625rem,1rem + .25vw,1.1875rem);line-height:1.4;font-weight:500}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-weight:300;font-size:1.4rem;line-height:1;color:var(--muted);flex:none}
+details[open] summary::after{content:"–"}
+details .a{padding:0 4px 26px;max-width:760px}
+
+/* CTA final */
+.final{padding-bottom:104px}
+.final-box{position:relative;border-radius:28px;overflow:hidden;background:linear-gradient(150deg,#262626,#171717 60%,#0a0a0a);color:#fafafa;padding:72px 28px;text-align:center}
+.final-box .eyebrow{color:#a3a3a3}
+.final-box .headline{max-width:640px;margin-inline:auto}
+.final-box .body{color:#d4d4d4;max-width:540px;margin:22px auto 34px}
+.final-meta{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:30px}
+.final-meta .tag{background:transparent;border-color:#404040;color:#d4d4d4}
+
+footer{border-top:1px solid var(--line);padding:40px 0 48px}
+.foot{display:flex;flex-wrap:wrap;gap:16px 40px;align-items:center;justify-content:space-between}
+.foot nav{display:flex;gap:24px}
+@media(max-width:640px){section{padding:64px 0}.hero{padding:128px 0 64px}.wrap{width:calc(100% - 36px)}}
+
+/* Reveal padrão aprovado */
+@media (prefers-reduced-motion:no-preference){
+  .reveal[data-reveal="hidden"]{opacity:0}
+  .reveal[data-reveal="in"]{animation:reveal-up .85s var(--ease) var(--reveal-delay,0s) both;will-change:opacity,filter,transform}
+}
+@keyframes reveal-up{
+  0%{opacity:0;filter:blur(12px);transform:translateY(32px)}
+  100%{opacity:1;filter:blur(0);transform:translateY(0)}
+}
+@media(max-width:720px){
+  @keyframes reveal-up{
+    0%{opacity:0;filter:blur(8px);transform:translateY(24px)}
+    100%{opacity:1;filter:blur(0);transform:translateY(0)}
+  }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap header-in">
+    <a class="logo" href="#inicio">Clínica Aura <span>· modelo</span></a>
+    <nav aria-label="Navegação principal">
+      <a href="#antes-depois">Antes e depois</a>
+      <a href="#resultados">Resultados</a>
+      <a href="#equipe">Quem faz</a>
+      <a href="#tecnologias">Tecnologias</a>
+      <a href="#faq">Perguntas</a>
+    </nav>
+    <a class="btn header-cta" href="#agendar">Agendar avaliação</a>
+  </div>
+</header>
+
+<main id="inicio">
+
+  <!-- 1 · Hero de procedimento -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-copy reveal">
+        <p class="eyebrow">Tecnologia de firmeza facial · modelo ilustrativo</p>
+        <h1 class="display">Firmeza e contorno, com naturalidade.</h1>
+        <div class="hero-meta">
+          <span class="tag">Cidade ilustrativa — a confirmar</span>
+          <span class="tag">Avaliação individualizada</span>
+          <span class="tag">Plano definido em consulta</span>
+        </div>
+        <a class="btn" href="#agendar">Agendar avaliação</a>
+        <p class="note">Página modelo: textos, cidade e imagens são ilustrativos e devem ser substituídos pelos dados reais da clínica.</p>
+      </div>
+      <div class="hero-visual reveal" style="--reveal-delay:120ms" role="img" aria-label="Imagem ilustrativa de procedimento de firmeza facial">
+        <span class="caption">Imagem ilustrativa</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2 · Antes e depois -->
+  <section class="ba" id="antes-depois">
+    <div class="wrap ba-grid">
+      <div class="ba-copy reveal">
+        <p class="eyebrow">Antes e depois</p>
+        <h2 class="headline">Veja a diferença com calma, no seu ritmo.</h2>
+        <p class="body">Arraste o controle para comparar. Neste modelo, os dois lados são blocos ilustrativos — nenhum resultado real é representado aqui. Na clínica, imagens de pacientes só são exibidas com autorização.</p>
+        <p class="note">Resultados variam de pessoa para pessoa e dependem de avaliação individual.</p>
+      </div>
+      <div class="compare reveal" id="compare" style="--pos:50%;--reveal-delay:120ms">
+        <div class="layer before"></div>
+        <div class="layer after"></div>
+        <span class="lbl l">Antes · ilustrativo</span>
+        <span class="lbl r">Depois · ilustrativo</span>
+        <div class="handle"><span class="knob" aria-hidden="true">‹›</span></div>
+        <input type="range" min="0" max="100" value="50" aria-label="Comparar antes e depois ilustrativos">
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 · Resultados -->
+  <section id="resultados">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="eyebrow">Resultados</p>
+        <h2 class="headline">O que o cuidado contínuo pode construir.</h2>
+        <p class="body">Objetivos genéricos do modelo, sem promessas de prazo ou de resultado. O que faz sentido para a sua pele é definido em avaliação.</p>
+      </div>
+      <div class="grid4">
+        <article class="card reveal"><span class="num">01</span><h3 class="title">Firmeza percebida</h3><p class="body">Sensação de pele mais sustentada ao toque e no espelho, respeitando o desenho natural do rosto.</p></article>
+        <article class="card reveal" style="--reveal-delay:80ms"><span class="num">02</span><h3 class="title">Contorno mais definido</h3><p class="body">Leitura mais clara da linha da mandíbula e das maçãs do rosto, sem exageros.</p></article>
+        <article class="card reveal" style="--reveal-delay:160ms"><span class="num">03</span><h3 class="title">Textura e viço</h3><p class="body">Pele com aspecto mais uniforme e luminoso, dentro do que a sua rotina e a sua pele permitem.</p></article>
+        <article class="card reveal" style="--reveal-delay:240ms"><span class="num">04</span><h3 class="title">Confiança no espelho</h3><p class="body">Reconhecer-se bem nas fotos e no dia a dia, com um plano de manutenção combinado com a equipe.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 · Manifesto -->
+  <section class="manifesto">
+    <div class="wrap reveal">
+      <p class="eyebrow">Manifesto</p>
+      <p class="statement">Beleza boa é a que continua parecendo você — só que descansada, firme e bem cuidada.</p>
+      <p class="body">Sem fórmulas prontas: cada rosto pede uma leitura própria, e cada plano nasce dessa conversa.</p>
+    </div>
+  </section>
+
+  <!-- 5 · Quem faz -->
+  <section id="equipe">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="eyebrow">Quem faz</p>
+        <h2 class="headline">Uma equipe que escuta antes de indicar.</h2>
+        <p class="body">Perfis genéricos do modelo. Nomes, formações e registros profissionais reais devem ser inseridos e confirmados pela clínica.</p>
+      </div>
+      <div class="team">
+        <article class="person reveal">
+          <div class="photo" role="img" aria-label="Foto ilustrativa de profissional da equipe"></div>
+          <div class="info"><h3 class="title">Profissional responsável</h3><p class="small">Avaliação e planejamento facial</p><p class="note">Credencial a confirmar com a clínica.</p></div>
+        </article>
+        <article class="person reveal" style="--reveal-delay:80ms">
+          <div class="photo" role="img" aria-label="Foto ilustrativa de profissional da equipe"></div>
+          <div class="info"><h3 class="title">Especialista em tecnologias</h3><p class="small">Aplicação e acompanhamento</p><p class="note">Credencial a confirmar com a clínica.</p></div>
+        </article>
+        <article class="person reveal" style="--reveal-delay:160ms">
+          <div class="photo" role="img" aria-label="Foto ilustrativa de profissional da equipe"></div>
+          <div class="info"><h3 class="title">Cuidado e pós-procedimento</h3><p class="small">Orientação e retorno programado</p><p class="note">Credencial a confirmar com a clínica.</p></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6 · Comparação de tecnologias -->
+  <section class="compare-tech" id="tecnologias">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="eyebrow">Tecnologias</p>
+        <h2 class="headline">Abordagens diferentes, um mesmo cuidado.</h2>
+        <p class="body">Comparativo genérico do modelo, sem marcas e sem preços. A indicação depende da avaliação da sua pele.</p>
+      </div>
+      <div class="table reveal" role="table" aria-label="Comparação genérica de abordagens">
+        <div class="trow head" role="row">
+          <div class="cell" role="columnheader">Abordagem</div>
+          <div class="cell" role="columnheader">Como costuma atuar</div>
+          <div class="cell" role="columnheader">Para quem costuma ser considerada</div>
+        </div>
+        <div class="trow" role="row">
+          <div class="cell"><b>Tecnologia de firmeza</b></div>
+          <div class="cell"><span class="k">Como atua</span>Estímulo em camadas da pele para apoiar firmeza e contorno ao longo do acompanhamento.</div>
+          <div class="cell"><span class="k">Para quem</span>Quem percebe perda de firmeza e busca um plano sem cirurgia, após avaliação.</div>
+        </div>
+        <div class="trow" role="row">
+          <div class="cell"><b>Bioestimulação</b></div>
+          <div class="cell"><span class="k">Como atua</span>Estímulo à produção natural de colágeno, com evolução gradual combinada em consulta.</div>
+          <div class="cell"><span class="k">Para quem</span>Quem prefere resultados progressivos e um plano de manutenção.</div>
+        </div>
+        <div class="trow" role="row">
+          <div class="cell"><b>Harmonização facial</b></div>
+          <div class="cell"><span class="k">Como atua</span>Ajustes pontuais de proporção e volume, sempre com leitura do rosto como um todo.</div>
+          <div class="cell"><span class="k">Para quem</span>Quem busca equilíbrio de traços mantendo a própria identidade.</div>
+        </div>
+        <div class="trow" role="row">
+          <div class="cell"><b>Cuidado de pele</b></div>
+          <div class="cell"><span class="k">Como atua</span>Protocolos de textura, hidratação e viço que preparam e sustentam os demais cuidados.</div>
+          <div class="cell"><span class="k">Para quem</span>Quem quer melhorar a qualidade da pele no dia a dia.</div>
+        </div>
+      </div>
+      <p class="note" style="margin-top:20px">Indicações, contraindicações e valores são definidos somente em avaliação com a clínica.</p>
+    </div>
+  </section>
+
+  <!-- 7 · Depoimentos -->
+  <section id="depoimentos">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="eyebrow">Depoimentos · modelo</p>
+        <h2 class="headline">Como seria ouvir de quem já passou por aqui.</h2>
+        <p class="body">Textos genéricos de demonstração. Depoimentos reais só entram com autorização de quem os escreveu.</p>
+      </div>
+      <div class="quotes">
+        <figure class="quote reveal">
+          <blockquote>“Gostei de entender cada etapa antes de decidir. Nada foi empurrado, e o plano fez sentido para a minha rotina.”</blockquote>
+          <figcaption><span class="title">Paciente modelo</span><span class="small">Depoimento ilustrativo</span></figcaption>
+        </figure>
+        <figure class="quote reveal" style="--reveal-delay:80ms">
+          <blockquote>“O cuidado no retorno me deu segurança. Senti que acompanharam a evolução junto comigo.”</blockquote>
+          <figcaption><span class="title">Paciente modelo</span><span class="small">Depoimento ilustrativo</span></figcaption>
+        </figure>
+        <figure class="quote reveal" style="--reveal-delay:160ms">
+          <blockquote>“Continuei me reconhecendo no espelho — era exatamente o que eu procurava.”</blockquote>
+          <figcaption><span class="title">Paciente modelo</span><span class="small">Depoimento ilustrativo</span></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8 · FAQ -->
+  <section id="faq" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="eyebrow">Perguntas frequentes</p>
+        <h2 class="headline">Antes de agendar, vale saber.</h2>
+      </div>
+      <div class="faq-list reveal">
+        <details>
+          <summary>Como funciona a primeira avaliação?</summary>
+          <p class="body a">É uma conversa sobre o que incomoda, o histórico da sua pele e o que é possível cuidar. A partir daí, a equipe propõe um plano — sem obrigação de fechar no mesmo dia.</p>
+        </details>
+        <details>
+          <summary>O procedimento dói?</summary>
+          <p class="body a">A sensibilidade varia de pessoa para pessoa e conforme a abordagem indicada. Conforto, preparo e cuidados são explicados antes de qualquer aplicação.</p>
+        </details>
+        <details>
+          <summary>Preciso de quantas sessões?</summary>
+          <p class="body a">Depende da avaliação e da resposta da sua pele. O plano e a manutenção são combinados em consulta, com revisões ao longo do caminho.</p>
+        </details>
+        <details>
+          <summary>Posso voltar à rotina no mesmo dia?</summary>
+          <p class="body a">Na maioria das abordagens do modelo, sim — mas as orientações exatas dependem do que for indicado para você e são passadas pela equipe.</p>
+        </details>
+        <details>
+          <summary>Quanto custa?</summary>
+          <p class="body a">Valores dependem do plano definido em avaliação e são apresentados pela clínica antes de qualquer compromisso. Este modelo não exibe preços.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9 · CTA final -->
+  <section class="final" id="agendar" style="padding-top:0">
+    <div class="wrap">
+      <div class="final-box reveal">
+        <p class="eyebrow">Agende sua avaliação</p>
+        <h2 class="headline">Vamos conversar sobre a sua pele?</h2>
+        <p class="body">Chame no WhatsApp da clínica para combinar o melhor horário. Número e endereço reais a confirmar com a clínica.</p>
+        <a class="btn light" href="#" aria-label="WhatsApp da clínica (número a confirmar)">Chamar no WhatsApp</a>
+        <div class="final-meta">
+          <span class="tag">Cidade ilustrativa — a confirmar</span>
+          <span class="tag">Endereço ilustrativo — a confirmar</span>
+          <span class="tag">WhatsApp sem número neste modelo</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <a class="logo" href="#inicio">Clínica Aura <span>· modelo ilustrativo</span></a>
+    <nav aria-label="Rodapé">
+      <a href="#antes-depois">Antes e depois</a>
+      <a href="#equipe">Quem faz</a>
+      <a href="#faq">Perguntas</a>
+      <a href="#agendar">Agendar</a>
+    </nav>
+    <p class="small">Conteúdo genérico de modelo. Dados reais a confirmar com a clínica.</p>
+  </div>
+</footer>
+
+<script>
+// Comparador antes/depois ilustrativo
+(function(){
+  var box=document.getElementById('compare');
+  if(!box)return;
+  var input=box.querySelector('input[type="range"]');
+  function set(v){box.style.setProperty('--pos',v+'%');}
+  input.addEventListener('input',function(){set(input.value);});
+  set(input.value);
+})();
+
+// Reveal padrão aprovado: fade + blur + subida, uma vez por elemento.
+// Sem JS, sem IntersectionObserver ou com prefers-reduced-motion, nada é escondido.
+(function(){
+  if(!('IntersectionObserver' in window))return;
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  var els=Array.prototype.slice.call(document.querySelectorAll('.reveal'));
+  function show(el){
+    el.setAttribute('data-reveal','in');
+    el.addEventListener('animationend',function h(e){
+      if(e.target!==el)return;
+      el.removeEventListener('animationend',h);
+      el.removeAttribute('data-reveal');
+    });
+  }
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if(!en.isIntersecting)return;
+      io.unobserve(en.target);
+      show(en.target);
+    });
+  },{threshold:.12,rootMargin:'0px 0px -8% 0px'});
+  els.forEach(function(el){
+    if(el.getBoundingClientRect().top<window.innerHeight)return; // já visível: sem flash
+    el.setAttribute('data-reveal','hidden');
+    io.observe(el);
+  });
+})();
+</script>
+</body>
+</html>
