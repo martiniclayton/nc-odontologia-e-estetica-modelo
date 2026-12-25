@@ -1,4 +1,4 @@
-name: Publicar previews PR1, PR2 e Ruck
+name: Publicar previews PR1 e PR2
 
 on:
   push:
@@ -31,25 +31,20 @@ jobs:
         with:
           ref: feat/variacao-estrutura-xerf
           path: _pr2
-      - name: Checkout Ruck
-        uses: actions/checkout@v4
-        with:
-          ref: feat/variacao-ruck-odontologia
-          path: _ruck
       - name: Montar site
         run: |
-          mkdir -p _site/pr1 _site/pr2 _site/ruck
+          mkdir -p _site/pr1 _site/pr2
           cp -a _main/. _site/
           rm -rf _site/.git _site/.github
           python3 - <<'PY'
           import pathlib, re
-          for src, dst in [('_pr1/index.html', '_site/pr1/index.html'), ('_pr2/index.html', '_site/pr2/index.html'), ('_ruck/ruck/index.html', '_site/ruck/index.html')]:
+          for src, dst in [('_pr1/index.html', '_site/pr1/index.html'), ('_pr2/index.html', '_site/pr2/index.html')]:
               html = pathlib.Path(src).read_text(encoding='utf-8')
               html = re.sub(r'(["\'(=])\.?/?assets/', r'\1../assets/', html)
               pathlib.Path(dst).write_text(html, encoding='utf-8')
           PY
           touch _site/.nojekyll
-          ls -la _site _site/pr1 _site/pr2 _site/ruck
+          ls -la _site _site/pr1 _site/pr2
       - name: Publicar gh-pages
         env:
           GH_TOKEN: ${{ github.token }}
@@ -59,5 +54,5 @@ jobs:
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add -A
-          git commit -m 'Deploy previews PR1, PR2 e Ruck'
+          git commit -m 'Deploy previews PR1 e PR2'
           git push --force "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git" gh-pages
